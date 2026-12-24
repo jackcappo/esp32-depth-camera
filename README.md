@@ -10,9 +10,7 @@ It works by using a lens flaw called chromatic aberration: a lens focuses red, g
 
 ### 1. Each color focuses at a different distance
 
-A color photo is really three pictures: one red, one green and one blue. Watch which one is sharp as the object moves.
-
-![Animation: as an object moves away, the blue picture is sharp first, then green, then red](docs/moving_object.gif)
+A color photo is really three pictures: one red, one green and one blue. Which one is sharp depends on how far away the object is.
 
 - **Close:** the blue picture is sharpest.
 - **Middle:** the green picture is sharpest.
@@ -20,7 +18,7 @@ A color photo is really three pictures: one red, one green and one blue. Watch w
 
 ![The red, green and blue pictures of an eye chart at 12, 20 and 50 cm. Blue is sharpest at 12 cm, green at 20 cm, red at 50 cm](docs/1_sharpest_color.png)
 
-These drawings exaggerate the effect so it is easy to see.
+This drawing exaggerates the effect so it is easy to see.
 
 ### 2. What the real camera sees
 
@@ -41,6 +39,33 @@ Something looks equally blurry when it's a bit too close or a bit too far, so on
 The ESP32 does this for 1,632 small overlapping squares, then joins them into smooth surfaces. Squares with nothing to measure stay gray.
 
 **Try it yourself:** download [docs/interactive.html](docs/interactive.html), open it in a browser and drag the slider.
+
+## Test photos
+
+Each pair is a photo and the depth map the ESP32 made from it. Red is near, blue is far, purple is 30 cm or more, and gray means it couldn't tell. The gray photos are from the live map, which sends only the green picture to save time. The small cross is the spot being measured.
+
+![Six test photos with their depth maps: a folded banknote, a tilted page, a camera lens, a folded cloth, a crumpled wrapper and paper blocks](docs/5_test_photos.png)
+
+Some mistakes are visible too: the left end of the camera lens reads too far, and some plain sides of the paper blocks stay blank.
+
+## Compared with other methods
+
+These ways of getting depth from one photo all ran on the same ESP32, on the same photos:
+
+- **Color blur:** this project.
+- **Green only:** the same idea, but using the blur of just one color.
+- **FastDepth:** a small neural network trained on photos of rooms.
+
+![Depth maps from color blur, green only and FastDepth for eight test scenes](docs/6_comparison.png)
+
+All the flat sheets were about 14.7 cm away, so a correct map is one even color. FastDepth has its own color scale because its answers were about ten times too large.
+
+- **Printed room:** FastDepth saw the room in the picture, about 2.6 m deep. Color blur mostly saw a flat sheet about 14 cm away, and gave no answer on the plain walls.
+- **Blurred print:** green only thought the soft print was closer than it was. Color blur wasn't fooled.
+- **False color blur:** this sheet was printed to fool color blur, and it partly worked. It read 12.8 cm, and 37% of the sheet was more than 15% off.
+- **Blank paper:** color blur gave no answer, which is the right response. The other two made up distances.
+
+FastDepth is made for whole rooms, so these close-up tests don't suit it. In a real room it gave a believable result, while color blur couldn't measure most of the view.
 
 ## How well it works
 
