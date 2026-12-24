@@ -153,6 +153,5 @@ read(.33,.7);
 const REAL=[[8,[9.5,8.8,8.0]],[20,[3.9,3.1,2.4]],[40,[1.9,1.1,.3]]];
 $('real').innerHTML=REAL.map(([c,b])=>`<div><h3>${c} cm away</h3>${b.map((x,k)=>`<div class="row"><b>${C[k][0]}</b><div class="bar"><i style="width:${x*10}%;background:var(${C[k][1]})"></i></div><span>${x.toFixed(1)} px</span></div>`).join('')}</div>`).join('');
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText($(b.dataset.c).textContent)}catch{ok=false;getSelection().selectAllChildren($(b.dataset.c))}b.textContent=ok?'Copied':'Selected, now press Ctrl+C';setTimeout(()=>b.textContent='Copy',2500)});
-const go=x=>{if(x?.t!=null){$('d1').value=$('d2').value=x.t;d=cm(+x.t);all=x.all!==false;$('all').ariaPressed=all;$('one').ariaPressed=!all}draw()},hot=window.claude?.hot;
-hot?.snapshot?.(()=>({t:$('d1').value,all}));draw();if(hot?.ready)hot.ready(go);else if(hot?.data)go(hot.data);
+draw();
 }</script></body></html>
