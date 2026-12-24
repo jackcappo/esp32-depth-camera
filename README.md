@@ -42,11 +42,11 @@ The ESP32 does this for 1,632 small overlapping squares, then joins them into sm
 
 ## Test photos
 
-Each pair is a photo and the depth map the ESP32 made from it. Red is near, blue is far, purple is 30 cm or more, and gray means it couldn't tell. The gray photos are from the live map, which sends only the green picture to save time. The small cross is the spot being measured.
+These are some of the best results. Each pair is a photo and the depth map the ESP32 made from it. Red is near, blue is far, purple is 30 cm or more, and gray means it couldn't tell.
 
-![Six test photos with their depth maps: a folded banknote, a tilted page, a camera lens, a folded cloth, a crumpled wrapper and paper blocks](docs/5_test_photos.png)
+![Six test photos with their depth maps: a folded banknote, a tilted page, a candy pack, a folded cloth, a page seen edge-on and a crumpled wrapper](docs/5_test_photos.png)
 
-Some mistakes are visible too: the left end of the camera lens reads too far, and some plain sides of the paper blocks stay blank.
+The black and white photos are from the live map, which sends only the green picture to save time. The small cross is the spot being measured. The candy pack was mapped with an earlier version of the program. See [Limits](#limits) for what doesn't work well.
 
 ## Compared with other methods
 
@@ -78,7 +78,7 @@ FastDepth is made for whole rooms, so these close-up tests don't suit it. In a r
 
 These come from photos with known distances, about 8 to 30 cm away. Many of the same photos were used to tune the program, so expect somewhat larger errors on new scenes.
 
-**Limits**
+### Limits
 
 - It needs visible detail. Blank walls, plain surfaces and glare can't be measured.
 - With the standard lens it can't tell distances apart beyond about 30 cm.
