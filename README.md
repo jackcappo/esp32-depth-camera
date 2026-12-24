@@ -119,3 +119,9 @@ If the board isn't found, add its port, for example `--port COM7`. The board doe
 - `firmware/lib/depth/`: the depth calculation, in plain C.
 - `viewer/`: the PC programs that show the map.
 - `docs/`: the pictures and the interactive page.
+
+## License and credit
+
+© 2026 jackcappo. The code, pictures and text are under the [Creative Commons Attribution 4.0 license](LICENSE) (CC BY 4.0). You can use, change and share them, including commercially, **as long as you give credit**. If you share this project, or anything that includes or adapts it, include this line and say if you made changes:
+
+> Based on [ESP32 depth camera](https://github.com/jackcappo/esp32-depth-camera) by jackcappo, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
